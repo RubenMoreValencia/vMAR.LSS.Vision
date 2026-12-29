@@ -1,0 +1,15 @@
+args <- commandArgs(trailingOnly=TRUE)
+stopifnot(length(args)==1L, file.exists(args[1]))
+source("reference/R/oracle.R", encoding="UTF-8")
+lines <- system2(normalizePath(args[1]), stdout=TRUE)
+stopifnot(is.null(attr(lines,"status")) || attr(lines,"status")==0)
+res <- read.csv(text=paste(lines,collapse="\n"),header=FALSE)
+cases <- list(matrix(c(10,10,240,240),2),matrix(c(0,1,2,255),2),matrix(42,2,2))
+stopifnot(nrow(res)==length(cases))
+for(i in seq_along(cases)) {
+  ref <- otsu_ref(cases[[i]])
+  stopifnot(res[i,1]==i-1L)
+  if(is.na(ref)) stopifnot(res[i,2]==3L)
+  else stopifnot(res[i,2]==0L,res[i,3]==ref)
+}
+cat("PASS contraste C-R Otsu\n")

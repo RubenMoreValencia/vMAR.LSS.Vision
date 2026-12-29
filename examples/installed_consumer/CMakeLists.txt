@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.21)
+project(vision_consumer LANGUAGES C)
+find_package(vmar_lss_vision 0.1 CONFIG REQUIRED)
+add_executable(vision_consumer main.c)
+target_compile_features(vision_consumer PRIVATE c_std_23)
+target_link_libraries(vision_consumer PRIVATE vmar_lss_vision::document)

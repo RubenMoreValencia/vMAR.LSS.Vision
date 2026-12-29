@@ -1,0 +1,11 @@
+{
+  "platform": "macOS-15.7.9-x86_64-i386-64bit-Mach-O",
+  "checks": {
+    "release_ctest": "passed",
+    "installed_consumer": "passed",
+    "asan_ubsan": "passed"
+  },
+  "scope": "local technical validation",
+  "sanitized_test_count": 23,
+  "status": "passed"
+}

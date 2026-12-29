@@ -1,0 +1,7 @@
+{
+  "project": "vMAR.LSS.Vision",
+  "software_version": "0.1.0-rc.1",
+  "release_state": "local-candidate",
+  "abi_revision": 1,
+  "distribution_audit": "passed"
+}

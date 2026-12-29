@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.21)
+project(vision_consumer LANGUAGES C)
+find_package(vmar_lss_vision CONFIG REQUIRED)
+add_executable(vision_demo main.c)
+target_link_libraries(vision_demo PRIVATE vmar_lss_vision::vision)
